@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+.DS_Store
+
+# 提交到 uLearning 学生端的交付物，不进 GitHub 仓库
+实验报告_*.docx
+实验报告_*.pdf
+演示视频_*.mp4
+演示视频_*.miora
+答辩PPT_*/
