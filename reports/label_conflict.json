@@ -1,0 +1,73 @@
+{
+  "total": 900,
+  "consistent": 797,
+  "conflict": 103,
+  "agreement_rate": 0.8856,
+  "groupA": {
+    "n": 824,
+    "conflict": 30
+  },
+  "groupB": {
+    "n": 76,
+    "conflict": 73
+  },
+  "note": "groupB 文本由其他类别模板生成但保留原 label，属于注入的第二标注组噪声。",
+  "samples": [
+    {
+      "text_id": "t0005",
+      "label": "normal",
+      "source": "groupB",
+      "inferred": "ad",
+      "consistent": false
+    },
+    {
+      "text_id": "t0758",
+      "label": "abuse",
+      "source": "groupB",
+      "inferred": "normal",
+      "consistent": false
+    },
+    {
+      "text_id": "t0788",
+      "label": "privacy",
+      "source": "groupA",
+      "inferred": "abuse",
+      "consistent": false
+    },
+    {
+      "text_id": "t0116",
+      "label": "normal",
+      "source": "groupB",
+      "inferred": "abuse",
+      "consistent": false
+    },
+    {
+      "text_id": "t0498",
+      "label": "ad",
+      "source": "groupB",
+      "inferred": "abuse",
+      "consistent": false
+    },
+    {
+      "text_id": "t0317",
+      "label": "normal",
+      "source": "groupB",
+      "inferred": "abuse",
+      "consistent": false
+    },
+    {
+      "text_id": "t0574",
+      "label": "ad",
+      "source": "groupB",
+      "inferred": "abuse",
+      "consistent": false
+    },
+    {
+      "text_id": "t0764",
+      "label": "privacy",
+      "source": "groupA",
+      "inferred": "abuse",
+      "consistent": false
+    }
+  ]
+}
