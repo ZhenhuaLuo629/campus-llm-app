@@ -1,0 +1,44 @@
+{
+  "split_seed": 7,
+  "kmeans_seeds": [
+    7,
+    42,
+    2026
+  ],
+  "n_train": 675,
+  "n_test": 225,
+  "logreg_best_by_metric": {
+    "model": "logreg",
+    "lr": 0.2,
+    "epochs": 200,
+    "l2": 0.1,
+    "accuracy": 0.9111,
+    "macro_f1": 0.8999,
+    "final_loss": 1231.715785,
+    "sec": 0.249,
+    "seed": 7
+  },
+  "logreg_chosen": {
+    "model": "logreg",
+    "lr": 0.05,
+    "epochs": 200,
+    "l2": 0.001,
+    "accuracy": 0.9022,
+    "macro_f1": 0.8932,
+    "final_loss": 1.839482,
+    "sec": 0.2695,
+    "seed": 7
+  },
+  "logreg_choice_reason": "在 Macro-F1 相差不超过 0.01 的候选中选择 final_loss 最小的一组。指标最高的组合 final_loss=1231.7，训练仍在震荡；所选组合 final_loss=1.84，收敛稳定且仅牺牲 0.0067 Macro-F1。",
+  "kmeans_mean_silhouette": {
+    "2": 0.1338,
+    "3": 0.1056,
+    "4": 0.0897,
+    "5": 0.0762,
+    "6": 0.0722,
+    "8": 0.0499
+  },
+  "kmeans_best_k": 2,
+  "kmeans_chosen_k": 2,
+  "kmeans_choice_reason": "k=2 的平均轮廓系数最高且业务含义清晰（按内容偏好分成两类），可直接用于推荐分层。"
+}
