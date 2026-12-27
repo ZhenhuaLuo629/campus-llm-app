@@ -1,0 +1,59 @@
+{
+  "seed": {
+    "data": 20260101,
+    "split": 42,
+    "model": 42
+  },
+  "matrix": "implicit feedback with is_noise=1 rows removed",
+  "results": {
+    "itemknn": {
+      "p@10": 0.1875,
+      "r@10": 0.655,
+      "cold_p@10": 0.0385,
+      "cold_users": 26,
+      "sec": 0.011
+    },
+    "mf": {
+      "p@10": 0.1506,
+      "r@10": 0.5262,
+      "cold_p@10": 0.0115,
+      "cold_users": 26,
+      "sec": 1.312
+    },
+    "socialmf_buggy": {
+      "p@10": 0.1225,
+      "r@10": 0.4279,
+      "cold_p@10": 0.0231,
+      "cold_users": 26,
+      "sec": 1.512
+    },
+    "socialmf_fixed": {
+      "p@10": 0.1744,
+      "r@10": 0.6092,
+      "cold_p@10": 0.0269,
+      "cold_users": 26,
+      "sec": 1.5
+    },
+    "hybrid_socialmf": {
+      "p@10": 0.1747,
+      "r@10": 0.6103,
+      "cold_p@10": 0.0308,
+      "cold_users": 26,
+      "sec": 1.486
+    },
+    "socialmf_buggy_raw_baseline": {
+      "p@10": 0.1422,
+      "r@10": 0.4691,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "sec": 1.566
+    }
+  },
+  "task_doc_reference": {
+    "itemknn_cold_p@10": 0.045,
+    "socialmf_cold_p@10": 0.01,
+    "itemknn_p@10": 0.2153,
+    "socialmf_p@10": 0.1528
+  },
+  "analysis": "原 SocialMF 的目标项要求相连用户向量靠近，但实现使用 +=，等价于对正则项做梯度上升，把有社交关系的用户推向相反方向；冷启动用户本身交互不足，P/Q 向量主要靠邻居正则继承，错误方向使其几乎得不到有效先验，因此冷启动 P@10 只有 0.01。修正为 -= 后恢复靠近效果；HybridSocialMF 再叠加“群偏好类别 × 物品热度”的内容先验，使冷启动用户即使没有足够交互也能获得可排序的候选。"
+}
