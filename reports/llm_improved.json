@@ -1,0 +1,44 @@
+{
+  "backend": "mock",
+  "model": "Qwen2.5-7B-Instruct",
+  "n": 200,
+  "accuracy": 0.825,
+  "macro_f1": 0.8091,
+  "evidence_in_text": "200/200",
+  "structured_json_complete": "200/200",
+  "total_retries": 0,
+  "degraded_count": 0,
+  "parse_ok_count": 200,
+  "sample": {
+    "label": "privacy",
+    "confidence": 0.62,
+    "evidence": "她的家庭住址我发群里",
+    "evidence_span": [
+      0,
+      10
+    ],
+    "evidence_in_text": true,
+    "source_text": "她的家庭住址我发群里了，操场东侧社团招新的",
+    "backend": "mock",
+    "model": "Qwen2.5-7B-Instruct",
+    "degraded": false,
+    "retries": 0,
+    "parse_ok": true
+  },
+  "retry_probe": {
+    "retries": 1,
+    "parse_ok": true,
+    "label": "normal"
+  },
+  "fallback_probe": {
+    "degraded": true,
+    "label": "privacy",
+    "backend": "local"
+  },
+  "baseline_reference": {
+    "accuracy": 0.825,
+    "macro_f1": 0.8091,
+    "evidence_in_text": "96/200"
+  },
+  "sec": 0.002
+}
