@@ -1,0 +1,151 @@
+{
+  "project": "面向校园社群的大模型推荐与内容审核平台设计与优化",
+  "student": {
+    "name": "罗振华",
+    "student_id": "2025404030222",
+    "class": "计科1班",
+    "group_mode": "单人（与任务书两人要求不一致，已在报告说明）"
+  },
+  "data": {
+    "users": 320,
+    "items": 60,
+    "interactions": 5290,
+    "social_edges": 971,
+    "texts": 900,
+    "noise_interactions": 264,
+    "annotation_agreement": 0.8856
+  },
+  "hyperparam": {
+    "logreg_best": {
+      "model": "logreg",
+      "lr": 0.2,
+      "epochs": 200,
+      "l2": 0.1,
+      "accuracy": 0.9111,
+      "macro_f1": 0.8999,
+      "final_loss": 1231.715785,
+      "sec": 0.249,
+      "seed": 7
+    },
+    "logreg_chosen": {
+      "model": "logreg",
+      "lr": 0.05,
+      "epochs": 200,
+      "l2": 0.001,
+      "accuracy": 0.9022,
+      "macro_f1": 0.8932,
+      "final_loss": 1.839482,
+      "sec": 0.2695,
+      "seed": 7
+    },
+    "kmeans_mean_silhouette": {
+      "2": 0.1338,
+      "3": 0.1056,
+      "4": 0.0897,
+      "5": 0.0762,
+      "6": 0.0722,
+      "8": 0.0499
+    },
+    "kmeans_chosen_k": 2
+  },
+  "recommend": {
+    "itemknn": {
+      "p@10": 0.1875,
+      "r@10": 0.655,
+      "cold_p@10": 0.0385,
+      "cold_users": 26,
+      "sec": 0.011
+    },
+    "mf": {
+      "p@10": 0.1506,
+      "r@10": 0.5262,
+      "cold_p@10": 0.0115,
+      "cold_users": 26,
+      "sec": 1.312
+    },
+    "socialmf_buggy": {
+      "p@10": 0.1225,
+      "r@10": 0.4279,
+      "cold_p@10": 0.0231,
+      "cold_users": 26,
+      "sec": 1.512
+    },
+    "socialmf_fixed": {
+      "p@10": 0.1744,
+      "r@10": 0.6092,
+      "cold_p@10": 0.0269,
+      "cold_users": 26,
+      "sec": 1.5
+    },
+    "hybrid_socialmf": {
+      "p@10": 0.1747,
+      "r@10": 0.6103,
+      "cold_p@10": 0.0308,
+      "cold_users": 26,
+      "sec": 1.486
+    },
+    "socialmf_buggy_raw_baseline": {
+      "p@10": 0.1422,
+      "r@10": 0.4691,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "sec": 1.566
+    }
+  },
+  "llm": {
+    "accuracy": 0.825,
+    "macro_f1": 0.8091,
+    "evidence_in_text": "200/200",
+    "structured_json_complete": "200/200",
+    "retry_probe": {
+      "retries": 1,
+      "parse_ok": true,
+      "label": "normal"
+    },
+    "fallback_probe": {
+      "degraded": true,
+      "label": "privacy",
+      "backend": "local"
+    }
+  },
+  "performance": {
+    "n_users": 40,
+    "k": 10,
+    "legacy": {
+      "p95_ms": 0.617,
+      "mean_ms": 0.423
+    },
+    "optimized_cold": {
+      "p95_ms": 0.058,
+      "mean_ms": 0.044
+    },
+    "optimized_warm": {
+      "p95_ms": 0.0,
+      "mean_ms": 0.0
+    },
+    "optimized_cold_breakdown_p95": {
+      "cache_ms": 0.0,
+      "score_ms": 0.0,
+      "filter_ms": 0.014,
+      "reason_ms": 0.04,
+      "total_ms": 0.058
+    },
+    "batch_40_users_total_ms": 0.849,
+    "speedup_p95": 10.68,
+    "warm_speedup_p95": 1434.84,
+    "warm_sec": 0.001,
+    "cache_size": 40
+  },
+  "constraints": {
+    "two_person_alternating_commits": "NOT_MET (one-person group per user statement); single real account commits only",
+    "final_deliverables": "report PDF, defense PPT and demo video are delivered to uLearning and kept out of this repo"
+  },
+  "source_files": [
+    "reports/hyperparam_summary.json",
+    "reports/recommend_improved.json",
+    "reports/llm_improved.json",
+    "reports/perf.json",
+    "reports/label_conflict.json",
+    "reports/BUG_FIXES.md"
+  ]
+}

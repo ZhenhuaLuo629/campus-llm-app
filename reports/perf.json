@@ -1,0 +1,28 @@
+{
+  "n_users": 40,
+  "k": 10,
+  "legacy": {
+    "p95_ms": 0.617,
+    "mean_ms": 0.423
+  },
+  "optimized_cold": {
+    "p95_ms": 0.058,
+    "mean_ms": 0.044
+  },
+  "optimized_warm": {
+    "p95_ms": 0.0,
+    "mean_ms": 0.0
+  },
+  "optimized_cold_breakdown_p95": {
+    "cache_ms": 0.0,
+    "score_ms": 0.0,
+    "filter_ms": 0.014,
+    "reason_ms": 0.04,
+    "total_ms": 0.058
+  },
+  "batch_40_users_total_ms": 0.849,
+  "speedup_p95": 10.68,
+  "warm_speedup_p95": 1434.84,
+  "warm_sec": 0.001,
+  "cache_size": 40
+}
